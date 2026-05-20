@@ -1,0 +1,1113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  overflow: hidden;
+  background-color: #000;
+}
+.main-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+.tree-zone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* === THANH ĐIỀU HƯỚNG MỚI === */
+.glass-nav {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 95%;
+  max-width: 900px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  padding: 10px 20px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px 15px 5px 5px;
+  border-radius: 30px;
+}
+.avatar-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffb7d2;
+}
+.btn-logout {
+  background: rgba(255, 71, 87, 0.8) !important;
+}
+.btn-logout:hover {
+  background: #ff4757 !important;
+}
+
+/* === HIỆU ỨNG THƯ & PET LẮC LƯ === */
+.hanging-letter {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: top center;
+  animation: swing 4s infinite ease-in-out alternate;
+}
+.hanging-letter:nth-child(even) {
+  animation-duration: 4.8s;
+  animation-direction: alternate-reverse;
+}
+.hanging-letter:nth-child(3n) {
+  animation-duration: 5.5s;
+}
+@keyframes swing {
+  0% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  100% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+}
+
+.tag {
+  background: #ffffff;
+  color: #d6336c;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 5px;
+  border: 1.5px dashed #ffb7d2;
+  white-space: nowrap;
+}
+.letter-img {
+  width: 160px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  z-index: 3;
+}
+.anchored-pet {
+  width: 100px;
+  margin-top: -15px;
+  z-index: 2;
+  animation: floatPet 2s infinite alternate;
+}
+.pet-name-label {
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 3px;
+}
+@keyframes floatPet {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(3px);
+  }
+}
+
+/* === THANH NHẬP LỜI CHÚC === */
+.glass-input-wrapper {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(45, 45, 45, 0.5);
+  padding: 8px;
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+  width: 90%;
+  max-width: 700px;
+  z-index: 100;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pet-name-input {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px;
+  border-radius: 20px;
+  outline: none;
+  font-size: 13px;
+}
+
+.btn-glow-small {
+  background: linear-gradient(45deg, #ff6b81, #ff4757);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* === OVERLAY & UTILITIES === */
+.premium-glass-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+.login-logo {
+  width: 80px;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 15px;
+}
+.premium-glass-box h2 {
+  font-size: 26px;
+  color: #ffb7d2;
+  text-shadow: 0 2px 10px rgba(255, 183, 210, 0.5);
+  margin-bottom: 5px;
+}
+.input-group {
+  margin: 25px 0;
+}
+#usernameInput {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 16px;
+  outline: none;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+#usernameInput::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+#usernameInput:focus {
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid #ffb7d2;
+}
+.btn-glow {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #ff6b81, #ff4757);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+}
+.btn-glow:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 129, 0.6);
+}
+.host-section {
+  margin-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 15px;
+  font-size: 14px;
+}
+.btn-text {
+  background: none;
+  border: none;
+  color: #ffb7d2;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 5px;
+}
+.btn-text:hover {
+  color: white;
+  text-shadow: 0 0 10px #ffb7d2;
+  transform: scale(1.05);
+}
+
+.host-letter-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+.host-env {
+  width: 90%;
+  max-width: 650px;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+.pulse-anim {
+  animation: pulseGlow 2s infinite alternate;
+}
+@keyframes pulseGlow {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 15px #ffb7d2);
+  }
+  100% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 40px #ff6b81);
+  }
+}
+.host-content {
+  position: absolute;
+  width: 95%;
+  max-width: 800px;
+  z-index: 11;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+.fly-out-anim {
+  animation: flyOut 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes flyOut {
+  0% {
+    transform: translateY(50px) scale(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-30px) scale(1);
+    opacity: 1;
+  }
+}
+.glow-close {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  font-size: 50px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 20;
+  text-shadow: 0 0 15px red;
+  transition: 0.3s;
+}
+.glow-close:hover {
+  transform: scale(1.2) rotate(90deg);
+  color: #ffb7d2;
+}
+
+.particle-falling {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  z-index: 99;
+  animation: fallDown 3s linear forwards;
+  font-size: 24px;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+@keyframes fallDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+#fireworksCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 900;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-btn:hover,
+.nav-btn.active {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.overlay,
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s ease;
+  backdrop-filter: blur(8px);
+}
+.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cute-pink-box {
+  background: #fff0f5;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 3px solid #ffb7d2;
+}
+.btn-pink {
+  background: #ff6b81;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-pink:hover {
+  background: #ff4757;
+}
+.btn-red {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.btn-gray {
+  background: #aaa;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* === SỔ NHẬT KÝ (DIARY MODAL) === */
+.diary-book {
+  background: #fffdf0;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow:
+    -10px 10px 30px rgba(0, 0, 0, 0.5),
+    inset -5px 0 10px rgba(255, 183, 210, 0.2);
+  padding: 40px;
+  position: relative;
+  transform: translateY(50px) rotate(-5deg) scale(0.8);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-left: 15px solid #ffb7d2;
+}
+.modal.active .diary-book {
+  transform: translateY(0) rotate(0) scale(1);
+}
+.diary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #ffb7d2;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+.diary-header h3 {
+  color: #d6336c;
+  font-family: "Comic Sans MS", cursive;
+  font-size: 22px;
+}
+.diary-pet-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+.diary-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 29px,
+    #ffb7d2 29px,
+    #ffb7d2 30px
+  );
+  line-height: 30px;
+  font-size: 18px;
+  color: #444;
+  font-family: "Comic Sans MS", cursive;
+  min-height: 150px;
+}
+#editWishInput {
+  width: 100%;
+  min-height: 150px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 30px;
+  outline: none;
+  resize: none;
+  color: #d6336c;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  color: #ffb7d2;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.close-btn:hover {
+  color: #ff4757;
+}
+
+/* === VÒNG QUAY GACHA === */
+.gacha-container {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  border: 4px solid #ffb7d2;
+  box-shadow: 0 0 40px rgba(255, 183, 210, 0.8);
+}
+.gacha-container h2 {
+  color: #ff6b81;
+  margin-bottom: 5px;
+}
+.wheel-box {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 20px auto;
+}
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #ff6b81;
+  background: conic-gradient(
+    #fff0f5 0deg 90deg,
+    #ffe0ec 90deg 180deg,
+    #fff0f5 180deg 270deg,
+    #ffe0ec 270deg 360deg
+  );
+  transition: transform 4s cubic-bezier(0.1, 0.7, 0.1, 1);
+}
+.wheel-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 25px;
+}
+.section-1 {
+  transform: rotate(45deg);
+}
+.section-2 {
+  transform: rotate(135deg);
+}
+.section-3 {
+  transform: rotate(225deg);
+}
+.section-4 {
+  transform: rotate(315deg);
+}
+.wheel-section img {
+  width: 65px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+.wheel-pointer {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  color: #ff4757;
+  z-index: 10;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.spin-btn {
+  font-size: 20px;
+  padding: 15px 40px;
+  margin-bottom: 10px;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   GIAO DIỆN ĐIỆN THOẠI (NÂNG CẤP TỐI ƯU CỰC TỐT)
+========================================= */
+/* Thu nhỏ toàn bộ video vào khu vực nhìn thấy */
+body.mobile-mode .video-background {
+  object-fit: contain;
+  background-color: #000;
+}
+
+/* Đồng bộ khu vực xuất hiện của thư (tree-zone) tỷ lệ chuẩn 16:9 
+   để thư tuyệt đối không bị dính vào phần viền đen của video */
+body.mobile-mode .tree-zone {
+  height: 56.25vw;
+  max-height: 100vh;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 auto;
+}
+
+body.mobile-mode .glass-nav {
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  top: 10px;
+  width: 90%;
+}
+/* Canh giữa 2 nút Trang Chủ và Gacha sát nhau y hệt PC */
+body.mobile-mode .nav-left {
+  width: 100%;
+  justify-content: center; /* Bạn có thể đổi thành flex-start nếu muốn nó dạt sang trái */
+  gap: 10px;
+}
+
+/* Thanh thông tin User và nút Đăng xuất vẫn giữ 2 góc để cho đẹp */
+body.mobile-mode .nav-right {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Thu nhỏ font một xíu để 2 nút nằm trên mobile không bị chật */
+body.mobile-mode .nav-btn {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+body.mobile-mode .user-profile {
+  font-size: 13px;
+}
+body.mobile-mode .premium-glass-box {
+  padding: 25px 20px;
+}
+body.mobile-mode .premium-glass-box h2 {
+  font-size: 22px;
+}
+body.mobile-mode .login-logo {
+  width: 60px;
+}
+
+/* Tối ưu ô nhập lời chúc cho Mobile - Không lấn chiếm viền dưới */
+body.mobile-mode .glass-input-wrapper {
+  flex-wrap: wrap;
+  bottom: 15px;
+  padding: 15px;
+  border-radius: 20px;
+  width: 95%;
+}
+
+/* Thu nhỏ Sổ Nhật Ký và thêm Scroll nếu nội dung dài */
+body.mobile-mode .diary-book {
+  padding: 20px 15px;
+  border-left-width: 10px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+body.mobile-mode .diary-header h3 {
+  font-size: 18px;
+}
+body.mobile-mode .diary-lines {
+  font-size: 15px;
+  line-height: 25px;
+  min-height: 120px;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 24px,
+    #ffb7d2 24px,
+    #ffb7d2 25px
+  );
+}
+
+/* Thu nhỏ Gacha */
+body.mobile-mode .wheel-box {
+  width: 220px;
+  height: 220px;
+}
+body.mobile-mode .wheel-section img {
+  width: 45px;
+}
+body.mobile-mode .gacha-container {
+  padding: 20px 15px;
+  width: 90%;
+}
+
+/* Khống chế thư thu nhỏ lại để không chiếm quá nhiều diện tích màn hình đt */
+body.mobile-mode .letter-img {
+  width: 90px;
+}
+body.mobile-mode .anchored-pet {
+  width: 60px;
+  margin-top: -10px;
+}
+body.mobile-mode .tag {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+
+body.mobile-mode .glow-close {
+  top: 2%;
+  right: 2%;
+  font-size: 35px;
+}
+body.mobile-mode .host-env {
+  max-width: 90%;
+}
+body.mobile-mode .host-content {
+  max-width: 95%;
+}
+/* === HIỆU ỨNG 7 SẮC CẦU VỒNG CHO NÚT HOST === */
+.btn-rainbow {
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #00ff00,
+    #0000ff,
+    #4b0082,
+    #9400d3,
+    #ff0000
+  );
+  background-size: 200% 200%;
+  animation: rainbowGlow 3s linear infinite;
+  color: white;
+  border: 2px solid white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.btn-rainbow:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes rainbowGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* === HIỆU ỨNG MEME VINH DANH === */
+@keyframes popIn {
+  0% {
+    transform: scale(0) rotate(-15deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseMeme {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px gold);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px gold);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px gold);
+  }
+}
+
+/* === HIỆU ỨNG MƯA SAO LẤP LÁNH === */
+.star-fall {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fallStar 2.5s linear forwards;
+  font-size: 24px;
+  filter: drop-shadow(0 0 5px gold);
+}
+
+@keyframes fallStar {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+/* === HIỆU ỨNG 7 SẮC CẦU VỒNG CHO NÚT HOST === */
+.btn-rainbow {
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7f00,
+    #ffff00,
+    #00ff00,
+    #0000ff,
+    #4b0082,
+    #9400d3,
+    #ff0000
+  );
+  background-size: 200% 200%;
+  animation: rainbowGlow 3s linear infinite;
+  color: white;
+  border: 2px solid white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s;
+  display: inline-block;
+  margin-top: 10px;
+}
+.btn-rainbow:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+}
+@keyframes rainbowGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* === HIỆU ỨNG MEME VINH DANH === */
+@keyframes popIn {
+  0% {
+    transform: scale(0) rotate(-15deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+@keyframes pulseMeme {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px gold);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px gold);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px gold);
+  }
+}
+
+/* === HIỆU ỨNG MƯA SAO LẤP LÁNH === */
+.star-fall {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fallStar 2.5s linear forwards;
+  font-size: 24px;
+  filter: drop-shadow(0 0 5px gold);
+}
+@keyframes fallStar {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+/* =======================================================
+   CẤU HÌNH TỐI ƯU UI GIAO DIỆN MOBILE (NẰM GỌN TRONG NEN2.MP4)
+   ======================================================= */
+
+body.mobile-mode {
+  background-color: #121212; /* Nền tối sang trọng phía ngoài khung hình */
+}
+
+/* 1. Ép thanh Banner Điều Hướng nhỏ lại và nằm giữa khung hình 9:16 */
+body.mobile-mode .glass-nav {
+  width: 90% !important;
+  max-width: 370px !important; /* Giới hạn độ rộng chuẩn màn hình điện thoại */
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  top: 12px !important;
+  padding: 6px 12px !important;
+  border-radius: 20px !important;
+  gap: 8px !important;
+}
+
+/* Thu nhỏ chữ và nút trên banner để không bị tràn dòng */
+body.mobile-mode .nav-btn {
+  font-size: 11px !important;
+  padding: 6px 10px !important;
+  border-radius: 15px !important;
+}
+
+body.mobile-mode .user-profile {
+  gap: 4px !important;
+}
+
+body.mobile-mode .user-profile span {
+  font-size: 11px !important;
+  max-width: 65px; /* Tránh tên quá dài làm đẩy nút đăng xuất */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.mobile-mode .avatar-img {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* 2. Ép Khung Nhập Liệu / Nút Gửi Thư nhỏ gọn ở cạnh dưới */
+body.mobile-mode .glass-input-wrapper {
+  width: 90% !important;
+  max-width: 370px !important; /* Bằng với độ rộng của banner phía trên */
+  left: 50% !important;
+  transform: translateX(-50%) scale(0.8) !important;
+  bottom: 15px !important;
+  padding: 10px !important;
+  box-sizing: border-box !important;
+}
+
+/* =======================================================
+   TỐI ƯU BỐ CỤC KHUNG GỬI THƯ - MOBILE UI/UX
+   ======================================================= */
+
+body.mobile-mode .glass-input-wrapper {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important; /* Khoảng cách đều giữa các dòng */
+  padding: 15px !important;
+  border-radius: 20px !important;
+}
+
+/* Định dạng chung cho các ô nhập liệu (Input/Select) để nhìn đồng bộ */
+body.mobile-mode .glass-input-wrapper input,
+body.mobile-mode .glass-input-wrapper select {
+  background: rgba(
+    0,
+    0,
+    0,
+    0.4
+  ) !important; /* Nền đen mờ giúp chữ trắng dễ đọc */
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  outline: none !important;
+}
+
+/* --- DÒNG 1: Chọn Pet (35%) và Tên Pet (phần còn lại) --- */
+body.mobile-mode .pet-dropdown {
+  flex: 0 0 35% !important; /* Chiếm 35% chiều rộng */
+  padding: 10px 5px !important;
+  font-size: 13px !important;
+  text-align: center !important;
+}
+
+body.mobile-mode .pet-name-input {
+  flex: 1 !important; /* Tự động phình ra chiếm hết chỗ trống còn lại */
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+}
+
+/* --- DÒNG 2: Ô Nhập Lời Chúc (Rộng 100%) --- */
+body.mobile-mode #wishInput {
+  flex: 0 0 100% !important;
+  padding: 12px 15px !important;
+  font-size: 14px !important;
+  text-align: left !important; /* Căn trái cho giống ứng dụng nhắn tin */
+  margin: 0 !important;
+}
+
+/* Đổi màu chữ gợi ý (placeholder) cho dễ nhìn */
+body.mobile-mode .glass-input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-style: italic;
+}
+
+/* --- DÒNG 3: Nút Gửi Lời Chúc --- */
+body.mobile-mode #sendBtn {
+  flex: 0 0 100% !important;
+  padding: 14px !important; /* Nút bự hơn xíu để dễ bấm */
+  font-size: 15px !important;
+  font-weight: bold !important;
+  text-transform: uppercase;
+  background: linear-gradient(
+    45deg,
+    #ff7675,
+    #6c5ce7
+  ) !important; /* Hiệu ứng màu nổi bật */
+  border: none !important;
+  border-radius: 12px !important;
+  color: white !important;
+  box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4) !important;
+  transition: transform 0.1s;
+}
+
+body.mobile-mode #sendBtn:active {
+  transform: scale(0.95) !important; /* Hiệu ứng lún xuống khi bấm */
+}
+
+/* =======================================================
+   MẸO ĐẶC BIỆT: NẾU XEM CHẾ ĐỘ MOBILE TRÊN MÁY TÍNH (PC)
+   Nó sẽ tạo một chiếc khung điện thoại ảo siêu đẹp ở giữa màn hình
+   ======================================================= */
+@media (min-width: 768px) {
+  body.mobile-mode {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: 100vh !important;
+    width: 100vw !important;
+    overflow: hidden !important;
+  }
+
+  body.mobile-mode .main-bg {
+    width: 395px !important;
+    height: 812px !important; /* Tỷ lệ vàng của iPhone X/11/12/13/14 Pro */
+    position: relative !important;
+    border: 8px solid #2d2d2d; /* Tạo viền điện thoại mỏng */
+    border-radius: 36px !important;
+    overflow: hidden !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+  }
+
+  /* Đảm bảo canvas pháo hoa và các overlay bám theo khung điện thoại này */
+  body.mobile-mode #fireworksCanvas,
+  body.mobile-mode .overlay {
+    position: absolute !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+/* =======================================================
+   LÀM KÍNH TRONG SUỐT VÀ MỜ (SÁNG HƠN, KHÔNG BỊ ĐẬM ĐEN)
+   ======================================================= */
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.15) !important; /* Kính trắng siêu mỏng */
+  backdrop-filter: blur(4px) !important; /* Làm mờ nhẹ nhàng */
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important; /* Viền kính sáng */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.glass-input-wrapper {
+  background: rgba(255, 255, 255, 0.15) !important; /* Kính trắng siêu mỏng */
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Đổi màu chữ của User cho dễ đọc trên nền kính trắng */
+.user-profile span {
+  color: white !important;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8) !important;
+}
